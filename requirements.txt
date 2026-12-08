@@ -1,0 +1,4 @@
+asyncpg
+pandas
+openpyxl
+openai
