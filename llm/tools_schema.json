@@ -1,0 +1,71 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "save_call_profile",
+      "description": "Save a structured summary of the customer support call to PostgreSQL once the caller's intent and details are understood.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "caller_name": {
+            "type": "string",
+            "description": "Full name of the caller if provided."
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Amazon India order ID (e.g., 402-1234567-8901234) if applicable, otherwise empty string or null."
+          },
+          "purpose": {
+            "type": "string",
+            "enum": ["Inquiry", "Complaint", "Appointment"],
+            "description": "Primary purpose of the call."
+          },
+          "sub_category": {
+            "type": "string",
+            "description": "Specific topic such as Delivery Delay, Refund Status, Damaged Item, Return Pickup, or Account Help."
+          },
+          "issue_summary": {
+            "type": "string",
+            "description": "Concise 1-2 sentence summary of the caller's issue or request."
+          },
+          "needs_human": {
+            "type": "boolean",
+            "description": "True if the issue requires escalation to a human support specialist."
+          }
+        },
+        "required": ["caller_name", "purpose", "issue_summary", "needs_human"],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "schedule_human_callback",
+      "description": "Schedule a human support callback when the caller requests an escalation or callback slot.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "caller_name": {
+            "type": "string",
+            "description": "Full name of the caller."
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Relevant Amazon India order ID if available."
+          },
+          "requested_slot": {
+            "type": "string",
+            "description": "Preferred callback date and time window requested by the caller (e.g., Today 5 PM - 6 PM IST)."
+          },
+          "escalation_reason": {
+            "type": "string",
+            "description": "Clear reason why a human agent callback is required."
+          }
+        },
+        "required": ["caller_name", "requested_slot", "escalation_reason"],
+        "additionalProperties": false
+      }
+    }
+  }
+]
